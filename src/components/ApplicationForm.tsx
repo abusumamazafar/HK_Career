@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CheckCircle2,
   Clock,
+  ExternalLink,
   FileText,
   ImagePlus,
   Loader2,
@@ -36,7 +37,6 @@ interface UploadedFileInfo {
 
 const EXPERIENCE_OPTIONS = ['Less than 1 Year', '1–2 Years', '3–5 Years', '5+ Years'];
 const AVAILABILITY_OPTIONS = ['Immediate', 'Within 1 Week', '2 Weeks – 1 Month'];
-const GENDER_OPTIONS = ['Male', 'Female'];
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 const MAX_CV_BYTES = 10 * 1024 * 1024;
@@ -56,19 +56,16 @@ function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-export const ApplicationForm: React.FC<ApplicationFormProps> = ({
-  selectedRole,
-  onSelectRole,
-}) => {
+export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }) => {
   const activeRole = JOB_ROLES.find((r) => r.id === selectedRole) ?? JOB_ROLES[0];
 
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const cvInputRef = useRef<HTMLInputElement | null>(null);
+  const submitAnchorRef = useRef<HTMLAnchorElement | null>(null);
 
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [area, setArea] = useState('');
-  const [gender, setGender] = useState('Male');
   const [experience, setExperience] = useState('1–2 Years');
   const [qualification, setQualification] = useState(activeRole.qualificationOptions[0]);
   const [summary, setSummary] = useState('');
@@ -84,14 +81,11 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
   const [cvError, setCvError] = useState<string | null>(null);
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submittedRecordId, setSubmittedRecordId] = useState<string | null>(null);
+  const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
 
   useEffect(() => {
     setQualification(activeRole.qualificationOptions[0]);
-    setSubmittedRecordId(null);
-    setSubmitError(null);
+    setSubmittedMessage(null);
   }, [activeRole.id]);
 
   useEffect(() => {
@@ -125,37 +119,23 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
 
     try {
       const dataBase64 = await readFileAsDataUrl(file);
-      let hostedUrl = '';
+      const response = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind,
+          fileName: file.name,
+          mimeType: file.type || '',
+          dataBase64,
+        }),
+      });
 
-      try {
-        const response = await fetch('./api/upload', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            kind,
-            fileName: file.name,
-            mimeType: file.type || '',
-            dataBase64,
-          }),
-        });
-
-        const contentType = response.headers.get('content-type') || '';
-        if (response.ok && contentType.includes('application/json')) {
-          const result = await response.json();
-          if (result?.url) {
-            hostedUrl = String(result.url).replace(/^\//, '');
-          }
-        } else if (response.status >= 400 && response.status < 500 && response.status !== 404 && response.status !== 405) {
-          const errData = contentType.includes('application/json') ? await response.json() : null;
-          throw new Error(errData?.error || 'Upload rejected. Please try another file.');
-        }
-      } catch (networkErr) {
-        if (networkErr instanceof Error && networkErr.message.includes('Upload rejected')) {
-          throw networkErr;
-        }
-        // Static hosting fallback (e.g. bundlenest.xyz/hkc without Node backend)
+      const result = await response.json();
+      if (!response.ok || !result?.url) {
+        throw new Error(result?.error || 'Upload failed. Please try another file.');
       }
 
+      const hostedUrl = `${window.location.origin}${result.url}`;
       if (isPhoto) {
         if (profilePhoto?.previewUrl) {
           URL.revokeObjectURL(profilePhoto.previewUrl);
@@ -174,7 +154,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
         });
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unable to process selected file.';
+      const message = err instanceof Error ? err.message : 'Unable to upload file.';
       if (isPhoto) setPhotoError(message);
       else setCvError(message);
     } finally {
@@ -240,79 +220,106 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
     return nextErrors;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (photoUploading || cvUploading || submitting) {
+  const buildApplicationPayload = (): string => {
+    const appliedAt = new Date().toLocaleDateString('en-PK', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+
+    const lines = [
+      `*NEW JOB APPLICATION — ${COMPANY_INFO.name}*`,
+      `Applied Date: ${appliedAt}`,
+      '',
+      `*1. CANDIDATE PROFILE*`,
+      `• *Position Applied:* ${activeRole.title}`,
+      `• *Full Name:* ${fullName.trim()}`,
+      `• *Mobile Number:* ${phone.trim()}`,
+      `• *Current Area (Lahore):* ${area.trim()}`,
+      '',
+      `*2. EXPERIENCE & QUALIFICATION*`,
+      `• *Relevant Experience:* ${experience}`,
+      `• *${activeRole.qualificationLabel}:* ${qualification}`,
+      `• *Work Summary:* ${summary.trim()}`,
+      '',
+      `*3. AVAILABILITY & COMMUTE*`,
+      `• *Availability to Join:* ${availability}`,
+      `• *Office Location:* Confirmed (${COMPANY_INFO.fullAddress})`,
+      '',
+      `*4. PROFILE IMAGE & CV*`,
+      `• *Profile Image:* ${profilePhoto ? profilePhoto.url : 'Not provided'}`,
+      `• *CV / Resume:* ${cvFile ? cvFile.url : 'Not provided'}`,
+    ];
+    return lines.join('\n');
+  };
+
+  const buildSubmissionUrl = (message: string): string =>
+    `https://api.whatsapp.com/send?phone=${COMPANY_INFO.whatsappDigits}&text=${encodeURIComponent(message)}`;
+
+  const recordApplication = (formatted: string) => {
+    void fetch('/api/applications', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        position: activeRole.title,
+        fullName: fullName.trim(),
+        phone: phone.trim(),
+        area: area.trim(),
+        experience,
+        qualification,
+        summary: summary.trim(),
+        availability,
+        profilePhotoUrl: profilePhoto?.url ?? null,
+        cvUrl: cvFile?.url ?? null,
+        formattedMessage: formatted,
+      }),
+    }).catch(() => {});
+  };
+
+  const handleSubmitLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (photoUploading || cvUploading) {
+      e.preventDefault();
       return;
     }
 
     const validationErrors = validate();
     setErrors(validationErrors);
-    setSubmitError(null);
+
+    if (Object.keys(validationErrors).length > 0) {
+      e.preventDefault();
+      return;
+    }
+
+    const formatted = buildApplicationPayload();
+    setSubmittedMessage(formatted);
+    recordApplication(formatted);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (photoUploading || cvUploading) {
+      return;
+    }
+    const validationErrors = validate();
+    setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
       return;
     }
 
-    setSubmitting(true);
-    try {
-      const res = await fetch('./api/applications', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          roleId: activeRole.id,
-          roleTitle: activeRole.title,
-          fullName: fullName.trim(),
-          ...(activeRole.id === 'client-relations-officer' ? { gender } : {}),
-          phone: phone.trim(),
-          area: area.trim(),
-          experience,
-          qualification,
-          summary: summary.trim(),
-          availability,
-          profilePhoto: profilePhoto
-            ? {
-                fileName: profilePhoto.fileName,
-                sizeBytes: profilePhoto.sizeBytes,
-                url: profilePhoto.url,
-              }
-            : null,
-          cvFile: cvFile
-            ? {
-                fileName: cvFile.fileName,
-                sizeBytes: cvFile.sizeBytes,
-                url: cvFile.url,
-              }
-            : null,
-        }),
-      });
+    const formatted = buildApplicationPayload();
+    setSubmittedMessage(formatted);
+    recordApplication(formatted);
 
-      const data = await res.json().catch(() => null);
-      if (!res.ok || !data?.id) {
-        throw new Error(data?.error || 'Could not submit application. Please try again.');
-      }
-
-      setSubmittedRecordId(String(data.id));
-    } catch (err) {
-      setSubmitError(
-        err instanceof Error ? err.message : 'Unable to reach hiring server. Please try again.'
-      );
-    } finally {
-      setSubmitting(false);
+    if (submitAnchorRef.current) {
+      submitAnchorRef.current.href = buildSubmissionUrl(formatted);
+      submitAnchorRef.current.click();
     }
   };
 
-  const resetForAnotherApplication = () => {
-    setSubmittedRecordId(null);
-    setSubmitError(null);
-    setFullName('');
-    setPhone('');
-    setArea('');
-    setSummary('');
-    setConfirmedLocation(false);
-    clearPhoto();
-    clearCv();
-  };
+  const liveSubmissionUrl = buildSubmissionUrl(buildApplicationPayload());
+  const submissionUrl = submittedMessage ? buildSubmissionUrl(submittedMessage) : liveSubmissionUrl;
 
   return (
     <section id="apply-form" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
@@ -366,7 +373,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
             <ol className="mt-4 space-y-3 text-sm text-slate-600">
               <li className="flex items-baseline gap-3">
                 <span className="font-mono text-xs font-medium text-amber-700">01.</span>
-                <span>Select your role and summarize your relevant experience below.</span>
+                <span>Enter your contact details, primary strength, and client-handling experience.</span>
               </li>
               <li className="flex items-baseline gap-3">
                 <span className="font-mono text-xs font-medium text-amber-700">02.</span>
@@ -382,21 +389,18 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
 
         <div className="lg:col-span-7">
           <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-            {submittedRecordId ? (
+            {submittedMessage ? (
               <div>
                 <div className="flex items-start gap-3 border-b border-slate-200 pb-6">
                   <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-700" aria-hidden="true" />
                   <div>
                     <h3 className="font-display text-xl font-bold text-slate-900">
-                      Application Received
+                      Application Submitted
                     </h3>
                     <p className="mt-1 text-sm text-slate-600">
                       Thank you, <span className="font-semibold text-slate-900">{fullName.trim()}</span>.
                       Your application for <span className="font-semibold text-slate-900">{activeRole.title}</span>{' '}
-                      has been recorded for our hiring team. Shortlisted candidates will be contacted directly.
-                    </p>
-                    <p className="mt-2 font-mono text-xs text-slate-500 tabular-nums">
-                      Reference ID: {submittedRecordId.slice(0, 8).toUpperCase()}
+                      has been prepared for our hiring desk.
                     </p>
                   </div>
                 </div>
@@ -447,14 +451,26 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
                   </div>
                 </dl>
 
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={submissionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                  >
+                    <span>Confirm &amp; Finalize Submission</span>
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+
                 <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-5">
                   <button
                     type="button"
-                    onClick={resetForAnotherApplication}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-slate-700 transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                    onClick={() => setSubmittedMessage(null)}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
                   >
                     <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    <span>Submit Another Application</span>
+                    <span>Edit Application Details</span>
                   </button>
                   <p className="text-xs text-slate-500">
                     Direct Line: <span className="font-mono tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
@@ -463,32 +479,15 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-slate-900">
-                    1. Select Position Applying For
-                  </label>
-                  <div className="mt-2 grid grid-cols-1 gap-2 rounded-lg bg-[#F8F8F6] p-1.5 sm:grid-cols-2">
-                    {JOB_ROLES.map((role) => {
-                      const active = selectedRole === role.id;
-                      return (
-                        <button
-                          key={role.id}
-                          type="button"
-                          onClick={() => onSelectRole(role.id)}
-                          className={`min-h-[44px] rounded-md px-3.5 py-2.5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${
-                            active
-                              ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200'
-                              : 'text-slate-600 hover:text-slate-900'
-                          }`}
-                        >
-                          <span className="block text-sm font-semibold">{role.title}</span>
-                          <span className="mt-0.5 block font-mono text-xs text-slate-500 tabular-nums">
-                            {role.salary}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                <div className="rounded-lg border border-slate-200 bg-[#F8F8F6] px-4 py-3.5">
+                  <p className="text-xs font-medium text-slate-500">Applying For</p>
+                  <p className="mt-0.5 font-display text-base font-bold text-slate-900">
+                    {activeRole.title}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600 tabular-nums">
+                    {activeRole.eligibilityNote} <span aria-hidden="true">·</span> {activeRole.salary}{' '}
+                    {activeRole.salaryDetail} <span aria-hidden="true">·</span> {activeRole.jobType}
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -504,7 +503,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
                         setFullName(e.target.value);
                         if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
                       }}
-                      placeholder="e.g. Muhammad Bilal"
+                      placeholder="e.g. Ayesha Siddiqui"
                       className={`mt-1.5 block min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         errors.fullName
                           ? 'border-red-500 focus:ring-red-200'
@@ -593,30 +592,6 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
                     </select>
                   </div>
                 </div>
-
-                {activeRole.id === 'client-relations-officer' && (
-                  <div>
-                    <span className="block text-sm font-medium text-slate-900">
-                      Candidate Gender <span className="text-slate-500">(Both Male &amp; Female Invited)</span>
-                    </span>
-                    <div className="mt-2 grid grid-cols-2 gap-2.5 sm:max-w-xs">
-                      {GENDER_OPTIONS.map((item) => (
-                        <button
-                          key={item}
-                          type="button"
-                          onClick={() => setGender(item)}
-                          className={`min-h-[42px] rounded-lg border px-4 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${
-                            gender === item
-                              ? 'border-amber-600 bg-amber-50 text-amber-900'
-                              : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          {item}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
 
                 <div>
                   <span className="block text-sm font-medium text-slate-900">
@@ -851,27 +826,26 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({
                   )}
                 </div>
 
-                {submitError && (
-                  <p className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800 sm:text-sm">
-                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{submitError}</span>
-                  </p>
+                {photoUploading || cvUploading ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex min-h-[48px] w-full cursor-wait items-center justify-center rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap opacity-70"
+                  >
+                    Uploading files...
+                  </button>
+                ) : (
+                  <a
+                    ref={submitAnchorRef}
+                    href={liveSubmissionUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={handleSubmitLinkClick}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                  >
+                    Submit
+                  </a>
                 )}
-
-                <button
-                  type="submit"
-                  disabled={photoUploading || cvUploading || submitting}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-slate-800 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
-                >
-                  {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                  <span>
-                    {photoUploading || cvUploading
-                      ? 'Uploading files...'
-                      : submitting
-                      ? 'Submitting...'
-                      : 'Submit'}
-                  </span>
-                </button>
               </form>
             )}
           </div>

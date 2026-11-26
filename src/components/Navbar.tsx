@@ -23,10 +23,10 @@ export const Navbar: React.FC = () => {
           className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex"
         >
           <a
-            href="#open-roles"
+            href="#role-details"
             className="whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-slate-900 hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
           >
-            Open Roles
+            Role Details
           </a>
           <a
             href="#candidate-fit"

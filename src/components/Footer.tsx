@@ -26,8 +26,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-slate-600 sm:text-sm">
-          <a href="#open-roles" className="transition-colors hover:text-slate-900">
-            Open Roles
+          <a href="#role-details" className="transition-colors hover:text-slate-900">
+            Role Details
           </a>
           <a href="#candidate-fit" className="transition-colors hover:text-slate-900">
             Expectations

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, Building2, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/jobs';
-import heroSiteImg from '../assets/images/hero_construction_site_1794747897396.jpg';
 
 export const Hero: React.FC = () => {
   const [imgError, setImgError] = useState(false);
@@ -13,21 +12,21 @@ export const Hero: React.FC = () => {
           <div className="flex flex-col justify-between lg:col-span-6">
             <div>
               <p className="text-xs font-medium text-slate-500 sm:text-sm">
-                Lahore Hiring Drive <span aria-hidden="true">·</span> Al-Kabir Town Phase II{' '}
-                <span aria-hidden="true">·</span> Immediate Openings
+                Lahore Office Opening <span aria-hidden="true">·</span> Al-Kabir Town Phase II{' '}
+                <span aria-hidden="true">·</span> Female Candidates Only
               </p>
 
               <h1
                 className="mt-4 font-display font-bold tracking-tight text-slate-900 text-balance"
                 style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)', lineHeight: 1.08 }}
               >
-                Build with HK Construction &amp; Builders in Lahore.
+                Hiring Female Client Relations Officer in Lahore.
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                We are hiring experienced, dependable professionals for our active construction projects and
-                client office on Raiwind Road. Complete the short screening form below to submit your profile
-                directly to our hiring desk.
+                HK Construction &amp; Builders is seeking a confident, well-spoken Female Client Relations
+                Officer for our office on Raiwind Road. Complete the short screening form below to submit
+                your profile directly to our hiring desk.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -40,10 +39,10 @@ export const Hero: React.FC = () => {
                 </a>
 
                 <a
-                  href="#open-roles"
+                  href="#role-details"
                   className="inline-flex min-h-[44px] items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
                 >
-                  Compare Both Roles
+                  View Role Details
                 </a>
               </div>
             </div>
@@ -61,28 +60,29 @@ export const Hero: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative h-72 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900 sm:h-96 lg:h-full lg:min-h-[440px]">
-              {!imgError ? (
-                <img
-                  src={heroSiteImg}
-                  alt="Civil engineer inspecting architectural blueprints at an active HK Construction & Builders project site"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 p-8 text-center text-white">
-                  <Building2 className="h-12 w-12 text-amber-500" aria-hidden="true" />
-                  <p className="mt-4 font-display text-xl font-semibold">{COMPANY_INFO.name}</p>
-                  <p className="mt-1 text-sm text-slate-300">{COMPANY_INFO.fullAddress}</p>
-                </div>
-              )}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent p-6">
-                <p className="text-xs font-medium text-amber-300">
-                  Site Execution <span aria-hidden="true">·</span> Client Advisory
+            <div className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-[#DBF2E6]">
+              <div className="flex flex-1 items-center justify-center p-4 sm:p-6">
+                {!imgError ? (
+                  <img
+                    src="/assets/aistudio/istockphoto-2161493022-612x612_72c4e4cc.jpg"
+                    alt="Client Relations Officer consulting with a client at the HK Construction & Builders office"
+                    onError={() => setImgError(true)}
+                    className="h-auto max-h-[380px] w-full object-contain"
+                  />
+                ) : (
+                  <div className="flex min-h-[300px] w-full flex-col items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 p-8 text-center text-white rounded-lg">
+                    <Building2 className="h-12 w-12 text-amber-500" aria-hidden="true" />
+                    <p className="mt-4 font-display text-xl font-semibold">{COMPANY_INFO.name}</p>
+                    <p className="mt-1 text-sm text-slate-300">{COMPANY_INFO.fullAddress}</p>
+                  </div>
+                )}
+              </div>
+              <div className="border-t border-slate-200 bg-white px-6 py-4">
+                <p className="text-xs font-semibold text-amber-700">
+                  Office-Based Role <span aria-hidden="true">·</span> Client Advisory &amp; Meetings
                 </p>
-                <p className="mt-1 text-sm font-medium text-white">
-                  Direct office and on-site roles based in Al-Kabir Town Phase II, Lahore
+                <p className="mt-1 text-sm font-medium text-slate-700">
+                  Represent our Al-Kabir Town Phase II office for client calls, inquiries &amp; consultations
                 </p>
               </div>
             </div>
@@ -91,25 +91,25 @@ export const Hero: React.FC = () => {
 
         <div className="mt-10 grid grid-cols-1 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-[#F8F8F6] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Open Positions</p>
-            <p className="mt-1 font-display text-lg font-semibold text-slate-900 tabular-nums">
-              2 Active Roles
-            </p>
-            <p className="mt-0.5 text-xs text-slate-600">Client Relations &amp; Civil Engineering</p>
-          </div>
-          <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Monthly Compensation</p>
-            <p className="mt-1 font-display text-lg font-semibold text-slate-900 tabular-nums">
-              Rs. 30,000 – 70,000
-            </p>
-            <p className="mt-0.5 text-xs text-slate-600">Role &amp; experience dependent + commission</p>
-          </div>
-          <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Work Location</p>
+            <p className="text-xs font-medium text-slate-500">Open Position</p>
             <p className="mt-1 font-display text-lg font-semibold text-slate-900">
-              Raiwind Road, Lahore
+              Female Client Relations Officer
             </p>
-            <p className="mt-0.5 text-xs text-slate-600">C Block, Al-Kabir Town Phase II</p>
+            <p className="mt-0.5 text-xs text-slate-600">Female Candidates Only</p>
+          </div>
+          <div className="p-5">
+            <p className="text-xs font-medium text-slate-500">Monthly Salary</p>
+            <p className="mt-1 font-display text-lg font-semibold text-slate-900 tabular-nums">
+              Rs. 30,000 – 40,000
+            </p>
+            <p className="mt-0.5 text-xs text-slate-600">+ Performance Commission</p>
+          </div>
+          <div className="p-5">
+            <p className="text-xs font-medium text-slate-500">Work Mode &amp; Hours</p>
+            <p className="mt-1 font-display text-lg font-semibold text-slate-900">
+              Office-Based · Mon–Sat
+            </p>
+            <p className="mt-0.5 text-xs text-slate-600">Al-Kabir Town Phase II, Raiwind Road</p>
           </div>
           <div className="p-5">
             <p className="text-xs font-medium text-slate-500">Hiring Desk</p>

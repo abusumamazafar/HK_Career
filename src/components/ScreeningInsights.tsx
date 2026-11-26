@@ -3,23 +3,23 @@ import React from 'react';
 const EXPECTATIONS = [
   {
     number: '01.',
-    title: 'Verified Hands-On Experience',
+    title: 'Confident Client Communication',
     description:
-      'We prioritize candidates who have already managed live client inquiries or supervised active residential and commercial construction sites—not purely theoretical profiles.',
-    detail: 'Civil Engineers: Grey structure, finishing & BOQs · CROs: Call & ad-lead conversion',
+      'We prioritize female candidates who speak clearly and warmly in Urdu and English—ready to answer incoming calls, explain company services, and host clients professionally.',
+    detail: 'Phone etiquette · Polished office reception · Clear explanation',
   },
   {
     number: '02.',
-    title: 'Clear & Prompt Communication',
+    title: 'Social Media Lead Conversion',
     description:
-      'Whether coordinating subcontractors on site or welcoming prospective homeowners at our office, dependable follow-through and professional Urdu/English communication are essential.',
-    detail: 'Daily reporting discipline · Timely inquiry response · Structured meeting scheduling',
+      'Proven experience handling incoming inquiries from social media ads with prompt responses, structured follow-ups, and confirmed in-office consultations is strongly preferred.',
+    detail: 'Timely inquiry replies · Follow-up discipline · Meeting scheduling',
   },
   {
     number: '03.',
-    title: 'Reliable Commute to Raiwind Road',
+    title: 'Full-Time Office Presence',
     description:
-      'All positions operate full-time from our office and project sites around C Block, Al-Kabir Town Phase II, Raiwind Road, Lahore. Punctuality and daily site/office presence are mandatory.',
+      'This is a dedicated office-based position at C Block, Al-Kabir Town Phase II, Raiwind Road, Lahore. Punctuality and reliable daily office attendance are required.',
     detail: 'Office Hours: Monday – Saturday · 9:00 AM – 6:00 PM',
   },
 ];
