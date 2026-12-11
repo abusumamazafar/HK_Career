@@ -345,7 +345,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
 
   if (!token) {
     return (
-      <div className="min-h-screen bg-[#F8F8F6] px-4 py-12 text-slate-900 sm:py-20">
+      <div className="min-h-screen bg-[#E6E9EF] px-4 py-12 text-slate-900 sm:py-20">
         <div className="mx-auto max-w-md">
           <div className="mb-8 flex items-center justify-between">
             <img
@@ -357,15 +357,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
             <button
               type="button"
               onClick={onExitAdmin}
-              className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+              className="neu-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Public Job Page</span>
             </button>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-            <div className="flex items-center gap-2.5 text-amber-700">
+          <div className="neu-surface rounded-3xl p-6 sm:p-8">
+            <div className="flex items-center gap-2.5 text-amber-800">
               <Lock className="h-4 w-4" aria-hidden="true" />
               <span className="text-xs font-semibold">Protected Workspace</span>
             </div>
@@ -382,7 +382,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                 <label htmlFor="admin-passcode" className="block text-sm font-medium text-slate-900">
                   Admin Passcode
                 </label>
-                <div className="relative mt-1.5">
+                <div className="relative mt-2">
                   <input
                     id="admin-passcode"
                     type={showPasscode ? 'text' : 'password'}
@@ -393,7 +393,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                     }}
                     placeholder="Enter passcode"
                     autoFocus
-                    className="block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
+                    className="neu-inset block min-h-[46px] w-full rounded-xl px-4 py-2.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-600/50"
                   />
                   <button
                     type="button"
@@ -423,7 +423,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                className="neu-btn-dark inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
               >
                 {loginLoading ? (
                   <>
@@ -442,8 +442,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F8F6] text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-[#E6E9EF] text-slate-900">
+      <header className="sticky top-0 z-30 bg-[#E6E9EF]/95 shadow-[0_6px_16px_rgba(195,201,212,0.55)] backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4 min-w-0">
             <img
@@ -460,12 +460,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => void fetchApplications(token)}
               disabled={loadingList}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 disabled:opacity-60 sm:text-sm"
+              className="neu-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap disabled:opacity-60 sm:text-sm"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loadingList ? 'animate-spin' : ''}`}
@@ -477,7 +477,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
             <button
               type="button"
               onClick={onExitAdmin}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap hover:bg-slate-50 sm:text-sm"
+              className="neu-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 whitespace-nowrap sm:text-sm"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Public Page</span>
@@ -486,7 +486,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
             <button
               type="button"
               onClick={clearSession}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap hover:bg-slate-800 sm:text-sm"
+              className="neu-btn-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap sm:text-sm"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sign Out</span>
@@ -496,26 +496,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div className="p-5">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="neu-surface-sm rounded-2xl p-5">
             <p className="text-xs font-medium text-slate-500">Total Received</p>
             <p className="mt-1 font-display text-2xl font-bold text-slate-900 tabular-nums">
               {counts.all}
             </p>
           </div>
-          <div className="p-5">
+          <div className="neu-surface-sm rounded-2xl p-5">
             <p className="text-xs font-medium text-slate-500">New Unreviewed</p>
-            <p className="mt-1 font-display text-2xl font-bold text-amber-700 tabular-nums">
+            <p className="mt-1 font-display text-2xl font-bold text-amber-800 tabular-nums">
               {counts.new}
             </p>
           </div>
-          <div className="p-5">
+          <div className="neu-surface-sm rounded-2xl p-5">
             <p className="text-xs font-medium text-slate-500">Shortlisted</p>
             <p className="mt-1 font-display text-2xl font-bold text-emerald-700 tabular-nums">
               {counts.shortlisted}
             </p>
           </div>
-          <div className="p-5">
+          <div className="neu-surface-sm rounded-2xl p-5">
             <p className="text-xs font-medium text-slate-500">Contacted</p>
             <p className="mt-1 font-display text-2xl font-bold text-slate-900 tabular-nums">
               {counts.contacted}
@@ -523,8 +523,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#F8F8F6] p-1">
+        <div className="neu-surface mt-6 flex flex-col gap-3 rounded-3xl p-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="neu-inset flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5">
             {(['all', 'new', 'shortlisted', 'contacted', 'rejected'] as const).map((key) => {
               const active = statusFilter === key;
               const label = key === 'all' ? 'All' : STATUS_META[key].label;
@@ -534,13 +534,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                   key={key}
                   type="button"
                   onClick={() => setStatusFilter(key)}
-                  className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`min-h-[36px] rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-all ${
                     active
-                      ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200'
+                      ? 'neu-surface-sm text-slate-950'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {label} <span className="ml-1 font-mono text-slate-400 tabular-nums">{count}</span>
+                  {label} <span className="ml-1 font-mono text-slate-500 tabular-nums">{count}</span>
                 </button>
               );
             })}
@@ -551,11 +551,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
               aria-label="Filter by position"
-              className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800 focus:border-amber-600 focus:outline-none sm:text-sm"
+              className="neu-inset min-h-[42px] rounded-xl px-3 py-2 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-600/50 sm:text-sm"
             >
-              <option value="all">All Positions</option>
+              <option value="all" className="bg-[#E6E9EF]">All Positions</option>
               {JOB_ROLES.map((r) => (
-                <option key={r.id} value={r.id}>
+                <option key={r.id} value={r.id} className="bg-[#E6E9EF]">
                   {r.title}
                 </option>
               ))}
@@ -571,7 +571,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name, phone, area..."
-                className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-600 focus:outline-none sm:w-60 sm:text-sm"
+                className="neu-inset min-h-[42px] w-full rounded-xl py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-600/50 sm:w-60 sm:text-sm"
               />
             </div>
 
@@ -579,7 +579,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
               type="button"
               onClick={handleExportCsv}
               disabled={filteredApplications.length === 0}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap hover:bg-slate-50 disabled:opacity-50 sm:text-sm"
+              className="neu-btn inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap disabled:opacity-50 sm:text-sm"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Export CSV</span>
@@ -588,7 +588,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
         </div>
 
         {listError && (
-          <div className="mt-4 flex items-center justify-between rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          <div className="neu-surface-sm mt-4 flex items-center justify-between rounded-2xl px-4 py-3 text-sm text-red-800">
             <span className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{listError}</span>
@@ -605,16 +605,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="neu-surface overflow-hidden rounded-3xl">
               {loadingList && applications.length === 0 ? (
-                <div className="divide-y divide-slate-200 p-4">
+                <div className="divide-y divide-slate-300/60 p-4">
                   {[1, 2, 3, 4].map((n) => (
                     <div key={n} className="flex items-center justify-between py-4 animate-pulse">
                       <div className="space-y-2">
-                        <div className="h-4 w-40 rounded bg-slate-200" />
-                        <div className="h-3 w-28 rounded bg-slate-100" />
+                        <div className="h-4 w-40 rounded bg-slate-300" />
+                        <div className="h-3 w-28 rounded bg-slate-300/60" />
                       </div>
-                      <div className="h-4 w-20 rounded bg-slate-100" />
+                      <div className="h-4 w-20 rounded bg-slate-300/60" />
                     </div>
                   ))}
                 </div>
@@ -636,7 +636,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                       <button
                         type="button"
                         onClick={onExitAdmin}
-                        className="inline-flex min-h-[40px] items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                        className="neu-btn-dark inline-flex min-h-[42px] items-center rounded-xl px-5 py-2 text-sm font-semibold"
                       >
                         Open Public Application Form
                       </button>
@@ -648,7 +648,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                           setRoleFilter('all');
                           setSearchQuery('');
                         }}
-                        className="inline-flex min-h-[40px] items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                        className="neu-btn inline-flex min-h-[42px] items-center rounded-xl px-5 py-2 text-sm font-semibold text-slate-800"
                       >
                         Reset Filters
                       </button>
@@ -659,15 +659,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-[#F8F8F6] text-xs font-semibold text-slate-600">
-                        <th className="px-4 py-3">Candidate</th>
-                        <th className="px-4 py-3">Position</th>
-                        <th className="px-4 py-3">Exp</th>
-                        <th className="px-4 py-3">Received</th>
-                        <th className="px-4 py-3">Status</th>
+                      <tr className="border-b border-slate-300/70 text-xs font-semibold text-slate-600">
+                        <th className="px-4 py-3.5">Candidate</th>
+                        <th className="px-4 py-3.5">Position</th>
+                        <th className="px-4 py-3.5">Exp</th>
+                        <th className="px-4 py-3.5">Received</th>
+                        <th className="px-4 py-3.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-slate-300/60">
                       {filteredApplications.map((item) => {
                         const isSelected = selectedApplicant?.id === item.id;
                         const statusInfo = STATUS_META[item.status];
@@ -676,7 +676,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                             key={item.id}
                             onClick={() => setSelectedId(item.id)}
                             className={`cursor-pointer transition-colors ${
-                              isSelected ? 'bg-amber-50/70' : 'hover:bg-slate-50'
+                              isSelected ? 'bg-amber-600/10' : 'hover:bg-white/35'
                             }`}
                           >
                             <td className="px-4 py-3.5">
@@ -685,10 +685,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                                   <img
                                     src={resolveFileHref(item.profilePhoto.url)}
                                     alt={item.fullName}
-                                    className="h-9 w-9 shrink-0 rounded-md border border-slate-200 object-cover"
+                                    className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
                                   />
                                 ) : (
-                                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-[#F8F8F6] font-display text-xs font-bold text-slate-700">
+                                  <div className="neu-inset-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-xs font-bold text-slate-700">
                                     {item.fullName
                                       .split(' ')
                                       .slice(0, 2)
@@ -735,8 +735,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
 
           <div className="lg:col-span-5">
             {selectedApplicant ? (
-              <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
+              <div className="neu-surface rounded-3xl p-6">
+                <div className="flex items-start justify-between gap-4 pb-5">
                   <div className="flex items-start gap-3.5 min-w-0">
                     {selectedApplicant.profilePhoto?.url ? (
                       <a
@@ -749,11 +749,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                         <img
                           src={resolveFileHref(selectedApplicant.profilePhoto.url)}
                           alt={selectedApplicant.fullName}
-                          className="h-16 w-16 rounded-lg border border-slate-200 object-cover"
+                          className="h-16 w-16 rounded-2xl object-cover shadow-md"
                         />
                       </a>
                     ) : (
-                      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-[#F8F8F6] font-display text-lg font-bold text-slate-700">
+                      <div className="neu-inset flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl font-display text-lg font-bold text-slate-700">
                         {selectedApplicant.fullName
                           .split(' ')
                           .slice(0, 2)
@@ -763,7 +763,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                       </div>
                     )}
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-amber-700">
+                      <p className="text-xs font-medium text-amber-800">
                         {selectedApplicant.roleTitle}
                         {selectedApplicant.gender ? ` · ${selectedApplicant.gender}` : ''}
                       </p>
@@ -780,10 +780,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <div className="neu-groove" aria-hidden="true" />
+
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <a
                     href={`tel:${selectedApplicant.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white whitespace-nowrap hover:bg-slate-800"
+                    className="neu-btn-dark inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />
                     <span className="font-mono tabular-nums">{selectedApplicant.phone}</span>
@@ -793,7 +795,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                     onClick={() =>
                       void handleCopyPhone(selectedApplicant.id, selectedApplicant.phone)
                     }
-                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap hover:bg-slate-50"
+                    className="neu-btn inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-slate-800 whitespace-nowrap"
                   >
                     {copiedPhoneId === selectedApplicant.id ? (
                       <>
@@ -811,7 +813,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
 
                 <div className="mt-6">
                   <p className="text-xs font-semibold text-slate-900">Shortlist Decision</p>
-                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     {(['new', 'shortlisted', 'contacted', 'rejected'] as ApplicationStatus[]).map(
                       (statusKey) => {
                         const active = selectedApplicant.status === statusKey;
@@ -825,14 +827,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                                 status: statusKey,
                               })
                             }
-                            className={`min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
+                            className={`min-h-[38px] rounded-xl px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
                               active
                                 ? statusKey === 'shortlisted'
-                                  ? 'border-emerald-700 bg-emerald-50 text-emerald-900'
+                                  ? 'neu-btn-active text-emerald-800 ring-1 ring-emerald-600/35'
                                   : statusKey === 'rejected'
-                                  ? 'border-red-600 bg-red-50 text-red-900'
-                                  : 'border-amber-600 bg-amber-50 text-amber-900'
-                                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                                  ? 'neu-btn-active text-red-800 ring-1 ring-red-500/35'
+                                  : 'neu-btn-active text-amber-800 ring-1 ring-amber-600/35'
+                                : 'neu-btn text-slate-700 hover:text-slate-950'
                             }`}
                           >
                             {STATUS_META[statusKey].label}
@@ -843,7 +845,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                   </div>
                 </div>
 
-                <dl className="mt-6 grid grid-cols-2 gap-4 rounded-lg border border-slate-200 bg-[#F8F8F6] p-4 text-xs sm:text-sm">
+                <dl className="neu-inset mt-6 grid grid-cols-2 gap-4 rounded-2xl p-4 text-xs sm:text-sm">
                   <div>
                     <dt className="text-xs font-medium text-slate-500">Experience</dt>
                     <dd className="mt-0.5 font-semibold text-slate-900">
@@ -864,20 +866,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
 
                 <div className="mt-5">
                   <p className="text-xs font-semibold text-slate-900">Experience Summary</p>
-                  <p className="mt-1.5 whitespace-pre-wrap rounded-lg border border-slate-200 bg-[#F8F8F6] p-3.5 text-sm leading-relaxed text-slate-700">
+                  <p className="neu-inset mt-2 whitespace-pre-wrap rounded-2xl p-4 text-sm leading-relaxed text-slate-700">
                     {selectedApplicant.summary}
                   </p>
                 </div>
 
                 <div className="mt-5">
                   <p className="text-xs font-semibold text-slate-900">Uploaded Documents</p>
-                  <div className="mt-2 space-y-2">
+                  <div className="mt-2.5 space-y-2.5">
                     {selectedApplicant.cvFile?.url ? (
                       <a
                         href={resolveFileHref(selectedApplicant.cvFile.url)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8F8F6] px-3.5 py-2.5 text-sm transition-colors hover:border-amber-600"
+                        className="neu-btn flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm"
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
                           <FileText className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
@@ -890,7 +892,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                             </span>
                           )}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-700">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-800">
                           <span>Open CV</span>
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
@@ -904,12 +906,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                         href={resolveFileHref(selectedApplicant.profilePhoto.url)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8F8F6] px-3.5 py-2.5 text-sm transition-colors hover:border-amber-600"
+                        className="neu-btn flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm"
                       >
                         <span className="truncate font-medium text-slate-900">
                           {selectedApplicant.profilePhoto.fileName}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-700">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-800">
                           <span>View Photo</span>
                           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
@@ -918,7 +920,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                   </div>
                 </div>
 
-                <div className="mt-5 border-t border-slate-200 pt-5">
+                <div className="mt-6 pt-5">
+                  <div className="neu-groove mb-5" aria-hidden="true" />
                   <div className="flex items-center justify-between">
                     <label htmlFor="hr-notes" className="text-xs font-semibold text-slate-900">
                       HR Interview Notes
@@ -933,16 +936,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                     value={notesDraft}
                     onChange={(e) => setNotesDraft(e.target.value)}
                     placeholder="Add call feedback, interview date, or expected salary notes..."
-                    className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
+                    className="neu-inset mt-2 block w-full rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-600/50"
                   />
-                  <div className="mt-3 flex items-center justify-between gap-3">
+                  <div className="mt-3.5 flex items-center justify-between gap-3">
                     <button
                       type="button"
                       disabled={savingId === selectedApplicant.id}
                       onClick={() =>
                         void handleUpdateApplication(selectedApplicant.id, { notes: notesDraft })
                       }
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                      className="neu-btn-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-60"
                     >
                       <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Save Notes</span>
@@ -954,14 +957,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                           type="button"
                           onClick={() => void handleDelete(selectedApplicant.id)}
                           disabled={savingId === selectedApplicant.id}
-                          className="min-h-[36px] rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
+                          className="min-h-[38px] rounded-xl bg-red-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-red-700 shadow-sm"
                         >
                           Confirm Delete
                         </button>
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="min-h-[36px] rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          className="neu-btn min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-semibold text-slate-700"
                         >
                           Cancel
                         </button>
@@ -970,7 +973,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(selectedApplicant.id)}
-                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-slate-500 hover:text-red-700"
+                        className="inline-flex min-h-[36px] items-center gap-1 text-xs font-medium text-slate-600 hover:text-red-700"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Delete</span>
@@ -980,7 +983,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onExitAdmin }) => {
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+              <div className="neu-surface rounded-3xl p-8 text-center text-sm text-slate-500">
                 Select a candidate from the list to inspect their profile, view documents, and update
                 shortlist status.
               </div>

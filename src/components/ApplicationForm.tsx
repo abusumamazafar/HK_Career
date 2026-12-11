@@ -325,7 +325,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
     <section id="apply-form" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div id="office-location" className="lg:col-span-5">
-          <p className="text-xs font-semibold text-amber-700">Direct Application</p>
+          <p className="text-xs font-semibold text-amber-800">Direct Application</p>
           <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 text-balance sm:text-3xl">
             Submit your application.
           </h2>
@@ -334,14 +334,16 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
             hiring desk so management can review your experience and schedule an interview.
           </p>
 
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+          <div className="neu-surface mt-8 rounded-3xl p-6">
             <h3 className="font-display text-base font-semibold text-slate-900">
               {COMPANY_INFO.name} — Hiring Office
             </h3>
 
             <dl className="mt-5 space-y-4 text-sm">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                <span className="neu-inset-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-amber-700">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <div>
                   <dt className="font-medium text-slate-900">Office Address</dt>
                   <dd className="mt-0.5 text-slate-600">{COMPANY_INFO.fullAddress}</dd>
@@ -349,7 +351,9 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                <span className="neu-inset-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-amber-700">
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <div>
                   <dt className="font-medium text-slate-900">Direct Hiring Line</dt>
                   <dd className="mt-0.5 font-mono text-slate-700 tabular-nums">
@@ -359,7 +363,9 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                <span className="neu-inset-sm flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-amber-700">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                </span>
                 <div>
                   <dt className="font-medium text-slate-900">Interview Schedule</dt>
                   <dd className="mt-0.5 text-slate-600">{COMPANY_INFO.officeHours}</dd>
@@ -368,19 +374,25 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
             </dl>
           </div>
 
-          <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6">
+          <div className="neu-surface mt-6 rounded-3xl p-6">
             <h3 className="font-display text-sm font-semibold text-slate-900">How Screening Works</h3>
             <ol className="mt-4 space-y-3 text-sm text-slate-600">
               <li className="flex items-baseline gap-3">
-                <span className="font-mono text-xs font-medium text-amber-700">01.</span>
+                <span className="neu-inset-sm inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold text-amber-800">
+                  01
+                </span>
                 <span>Enter your contact details, primary strength, and client-handling experience.</span>
               </li>
               <li className="flex items-baseline gap-3">
-                <span className="font-mono text-xs font-medium text-amber-700">02.</span>
+                <span className="neu-inset-sm inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold text-amber-800">
+                  02
+                </span>
                 <span>Click Submit to forward your profile to our hiring team.</span>
               </li>
               <li className="flex items-baseline gap-3">
-                <span className="font-mono text-xs font-medium text-amber-700">03.</span>
+                <span className="neu-inset-sm inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold text-amber-800">
+                  03
+                </span>
                 <span>Shortlisted candidates are contacted directly for an office interview.</span>
               </li>
             </ol>
@@ -388,11 +400,13 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="neu-surface rounded-3xl p-6 sm:p-8">
             {submittedMessage ? (
               <div>
-                <div className="flex items-start gap-3 border-b border-slate-200 pb-6">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-700" aria-hidden="true" />
+                <div className="flex items-start gap-3 pb-6">
+                  <span className="neu-inset-sm flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-emerald-700">
+                    <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                  </span>
                   <div>
                     <h3 className="font-display text-xl font-bold text-slate-900">
                       Application Submitted
@@ -405,7 +419,9 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                   </div>
                 </div>
 
-                <dl className="mt-6 grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-[#F8F8F6] p-5 text-sm sm:grid-cols-2">
+                <div className="neu-groove" aria-hidden="true" />
+
+                <dl className="neu-inset mt-6 grid grid-cols-1 gap-4 rounded-2xl p-5 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-xs font-medium text-slate-500">Position</dt>
                     <dd className="mt-0.5 font-semibold text-slate-900">{activeRole.title}</dd>
@@ -433,7 +449,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                             <img
                               src={profilePhoto.previewUrl}
                               alt="Uploaded profile"
-                              className="h-7 w-7 rounded object-cover border border-slate-200"
+                              className="h-7 w-7 rounded-lg object-cover shadow-sm"
                             />
                           )}
                           <span className="truncate">{profilePhoto.fileName}</span>
@@ -456,30 +472,33 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                     href={submissionUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                    className="neu-btn-dark inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                   >
                     <span>Confirm &amp; Finalize Submission</span>
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-5">
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedMessage(null)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
-                  >
-                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    <span>Edit Application Details</span>
-                  </button>
-                  <p className="text-xs text-slate-500">
-                    Direct Line: <span className="font-mono tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
-                  </p>
+                <div className="mt-6 pt-5">
+                  <div className="neu-groove mb-5" aria-hidden="true" />
+                  <div className="flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => setSubmittedMessage(null)}
+                      className="neu-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                    >
+                      <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                      <span>Edit Application Details</span>
+                    </button>
+                    <p className="text-xs text-slate-600">
+                      Direct Line: <span className="font-mono tabular-nums">{COMPANY_INFO.phoneDisplay}</span>
+                    </p>
+                  </div>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                <div className="rounded-lg border border-slate-200 bg-[#F8F8F6] px-4 py-3.5">
+                <div className="neu-inset rounded-2xl px-5 py-4">
                   <p className="text-xs font-medium text-slate-500">Applying For</p>
                   <p className="mt-0.5 font-display text-base font-bold text-slate-900">
                     {activeRole.title}
@@ -504,10 +523,10 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                         if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
                       }}
                       placeholder="e.g. Ayesha Siddiqui"
-                      className={`mt-1.5 block min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`neu-inset mt-2 block min-h-[46px] w-full rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         errors.fullName
-                          ? 'border-red-500 focus:ring-red-200'
-                          : 'border-slate-300 focus:border-amber-600 focus:ring-amber-600/20'
+                          ? 'ring-2 ring-red-500/80 focus:ring-red-400'
+                          : 'focus:ring-amber-600/50'
                       }`}
                     />
                     {errors.fullName && (
@@ -531,10 +550,10 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                         if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                       }}
                       placeholder="e.g. 0300 1234567"
-                      className={`mt-1.5 block min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`neu-inset mt-2 block min-h-[46px] w-full rounded-xl px-4 py-2.5 font-mono text-sm text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         errors.phone
-                          ? 'border-red-500 focus:ring-red-200'
-                          : 'border-slate-300 focus:border-amber-600 focus:ring-amber-600/20'
+                          ? 'ring-2 ring-red-500/80 focus:ring-red-400'
+                          : 'focus:ring-amber-600/50'
                       }`}
                     />
                     {errors.phone && (
@@ -560,10 +579,10 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                         if (errors.area) setErrors((prev) => ({ ...prev, area: undefined }));
                       }}
                       placeholder="e.g. Raiwind Road, Johar Town, Bahria Town"
-                      className={`mt-1.5 block min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`neu-inset mt-2 block min-h-[46px] w-full rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         errors.area
-                          ? 'border-red-500 focus:ring-red-200'
-                          : 'border-slate-300 focus:border-amber-600 focus:ring-amber-600/20'
+                          ? 'ring-2 ring-red-500/80 focus:ring-red-400'
+                          : 'focus:ring-amber-600/50'
                       }`}
                     />
                     {errors.area && (
@@ -582,10 +601,10 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                       id="qualification"
                       value={qualification}
                       onChange={(e) => setQualification(e.target.value)}
-                      className="mt-1.5 block min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/20"
+                      className="neu-inset mt-2 block min-h-[46px] w-full rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-600/50"
                     >
                       {activeRole.qualificationOptions.map((option) => (
-                        <option key={option} value={option}>
+                        <option key={option} value={option} className="bg-[#E6E9EF] text-slate-900">
                           {option}
                         </option>
                       ))}
@@ -597,16 +616,16 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                   <span className="block text-sm font-medium text-slate-900">
                     Relevant Work Experience
                   </span>
-                  <div className="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     {EXPERIENCE_OPTIONS.map((exp) => (
                       <button
                         key={exp}
                         type="button"
                         onClick={() => setExperience(exp)}
-                        className={`min-h-[42px] rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:text-sm ${
+                        className={`min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:text-sm ${
                           experience === exp
-                            ? 'border-amber-600 bg-amber-50 text-amber-900'
-                            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                            ? 'neu-btn-active text-amber-800 ring-1 ring-amber-600/35'
+                            : 'neu-btn text-slate-700 hover:text-slate-950'
                         }`}
                       >
                         {exp}
@@ -628,10 +647,10 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                       if (errors.summary) setErrors((prev) => ({ ...prev, summary: undefined }));
                     }}
                     placeholder={activeRole.summaryPlaceholder}
-                    className={`mt-1.5 block w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                    className={`neu-inset mt-2 block w-full rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                       errors.summary
-                        ? 'border-red-500 focus:ring-red-200'
-                        : 'border-slate-300 focus:border-amber-600 focus:ring-amber-600/20'
+                        ? 'ring-2 ring-red-500/80 focus:ring-red-400'
+                        : 'focus:ring-amber-600/50'
                     }`}
                   />
                   {errors.summary && (
@@ -656,13 +675,13 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                       aria-label="Upload Profile Image"
                     />
                     {profilePhoto ? (
-                      <div className="mt-1.5 flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8F8F6] p-3">
+                      <div className="neu-inset mt-2 flex items-center justify-between gap-3 rounded-2xl p-3">
                         <div className="flex min-w-0 items-center gap-3">
                           {profilePhoto.previewUrl && (
                             <img
                               src={profilePhoto.previewUrl}
                               alt="Candidate profile preview"
-                              className="h-11 w-11 shrink-0 rounded-md border border-slate-200 object-cover"
+                              className="h-11 w-11 shrink-0 rounded-xl object-cover shadow-sm"
                             />
                           )}
                           <div className="min-w-0">
@@ -678,7 +697,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                           type="button"
                           onClick={clearPhoto}
                           aria-label="Remove profile image"
-                          className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                          className="neu-btn inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl text-slate-600 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -688,9 +707,9 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                         type="button"
                         onClick={() => photoInputRef.current?.click()}
                         disabled={photoUploading}
-                        className="mt-1.5 flex min-h-[68px] w-full items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-[#F8F8F6] px-4 py-3 text-left transition-colors duration-150 hover:border-amber-600 hover:bg-amber-50/40 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                        className="neu-btn mt-2 flex min-h-[70px] w-full items-center gap-3 rounded-2xl px-4 py-3 text-left disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600">
+                        <div className="neu-inset-sm flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-amber-700">
                           {photoUploading ? (
                             <Loader2 className="h-4 w-4 animate-spin text-amber-700" aria-hidden="true" />
                           ) : (
@@ -726,9 +745,9 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                       aria-label="Upload CV or Resume"
                     />
                     {cvFile ? (
-                      <div className="mt-1.5 flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8F8F6] p-3">
+                      <div className="neu-inset mt-2 flex items-center justify-between gap-3 rounded-2xl p-3">
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-amber-700">
+                          <div className="neu-surface-sm flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-amber-700">
                             <FileText className="h-5 w-5" aria-hidden="true" />
                           </div>
                           <div className="min-w-0">
@@ -742,7 +761,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                           type="button"
                           onClick={clearCv}
                           aria-label="Remove CV file"
-                          className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                          className="neu-btn inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl text-slate-600 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -752,9 +771,9 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                         type="button"
                         onClick={() => cvInputRef.current?.click()}
                         disabled={cvUploading}
-                        className="mt-1.5 flex min-h-[68px] w-full items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-[#F8F8F6] px-4 py-3 text-left transition-colors duration-150 hover:border-amber-600 hover:bg-amber-50/40 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                        className="neu-btn mt-2 flex min-h-[70px] w-full items-center gap-3 rounded-2xl px-4 py-3 text-left disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600">
+                        <div className="neu-inset-sm flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-amber-700">
                           {cvUploading ? (
                             <Loader2 className="h-4 w-4 animate-spin text-amber-700" aria-hidden="true" />
                           ) : (
@@ -782,16 +801,16 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                   <span className="block text-sm font-medium text-slate-900">
                     Availability to Join
                   </span>
-                  <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {AVAILABILITY_OPTIONS.map((avail) => (
                       <button
                         key={avail}
                         type="button"
                         onClick={() => setAvailability(avail)}
-                        className={`min-h-[42px] rounded-lg border px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${
+                        className={`min-h-[44px] rounded-xl px-3 py-2 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${
                           availability === avail
-                            ? 'border-amber-600 bg-amber-50 text-amber-900'
-                            : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                            ? 'neu-btn-active text-amber-800 ring-1 ring-amber-600/35'
+                            : 'neu-btn text-slate-700 hover:text-slate-950'
                         }`}
                       >
                         {avail}
@@ -801,7 +820,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                 </div>
 
                 <div>
-                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-[#F8F8F6] p-4">
+                  <label className="neu-inset flex cursor-pointer items-start gap-3 rounded-2xl p-4">
                     <input
                       type="checkbox"
                       checked={confirmedLocation}
@@ -811,7 +830,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                           setErrors((prev) => ({ ...prev, confirmedLocation: undefined }));
                         }
                       }}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-amber-600 focus:ring-amber-600"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-400 text-amber-600 focus:ring-amber-600"
                     />
                     <span className="text-xs leading-relaxed text-slate-700 sm:text-sm">
                       I confirm my details are accurate and I am able to work full-time in Lahore at{' '}
@@ -830,7 +849,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                   <button
                     type="button"
                     disabled
-                    className="inline-flex min-h-[48px] w-full cursor-wait items-center justify-center rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap opacity-70"
+                    className="neu-btn-dark inline-flex min-h-[50px] w-full cursor-wait items-center justify-center rounded-2xl px-6 py-3.5 text-sm font-semibold whitespace-nowrap opacity-70"
                   >
                     Uploading files...
                   </button>
@@ -841,7 +860,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={handleSubmitLinkClick}
-                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap transition-colors duration-150 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                    className="neu-btn-dark inline-flex min-h-[50px] w-full items-center justify-center rounded-2xl px-6 py-3.5 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                   >
                     Submit
                   </a>

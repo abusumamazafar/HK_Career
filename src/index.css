@@ -10,10 +10,99 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #E6E9EF;
+    color: #0F172A;
+  }
+
+  body {
+    background-color: #E6E9EF;
+    color: #0F172A;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .neu-bg {
+    background-color: #E6E9EF;
+  }
+
+  .neu-surface {
+    background-color: #E6E9EF;
+    box-shadow: 9px 9px 18px #C3C9D4, -9px -9px 18px #FFFFFF;
+  }
+
+  .neu-surface-sm {
+    background-color: #E6E9EF;
+    box-shadow: 5px 5px 11px #C5CBD6, -5px -5px 11px #FFFFFF;
+  }
+
+  .neu-inset {
+    background-color: #E6E9EF;
+    box-shadow: inset 4px 4px 9px #C3C9D4, inset -4px -4px 9px #FFFFFF;
+  }
+
+  .neu-inset-sm {
+    background-color: #E6E9EF;
+    box-shadow: inset 3px 3px 6px #C5CBD6, inset -3px -3px 6px #FFFFFF;
+  }
+
+  .neu-btn {
+    background-color: #E6E9EF;
+    box-shadow: 5px 5px 10px #C3C9D4, -5px -5px 10px #FFFFFF;
+    transition: box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease;
+  }
+
+  .neu-btn:hover {
+    box-shadow: 7px 7px 14px #BFC6D1, -7px -7px 14px #FFFFFF;
+  }
+
+  .neu-btn:active {
+    box-shadow: inset 3px 3px 7px #C3C9D4, inset -3px -3px 7px #FFFFFF;
+  }
+
+  .neu-btn-active {
+    background-color: #E6E9EF;
+    box-shadow: inset 4px 4px 8px #C3C9D4, inset -4px -4px 8px #FFFFFF;
+  }
+
+  .neu-btn-accent {
+    background-color: #D97706;
+    color: #FFFFFF;
+    box-shadow: 6px 6px 14px #C2C8D3, -5px -5px 12px #FFFFFF;
+    transition: background-color 150ms ease, box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .neu-btn-accent:hover {
+    background-color: #B45309;
+    box-shadow: 7px 7px 16px #BCC3CF, -6px -6px 14px #FFFFFF;
+  }
+
+  .neu-btn-accent:active {
+    box-shadow: inset 3px 3px 8px rgba(120, 53, 15, 0.55), 2px 2px 6px #C5CBD6;
+  }
+
+  .neu-btn-dark {
+    background-color: #0F172A;
+    color: #FFFFFF;
+    box-shadow: 6px 6px 14px #C2C8D3, -5px -5px 12px #FFFFFF;
+    transition: background-color 150ms ease, box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .neu-btn-dark:hover {
+    background-color: #1E293B;
+    box-shadow: 7px 7px 16px #BCC3CF, -6px -6px 14px #FFFFFF;
+  }
+
+  .neu-btn-dark:active {
+    box-shadow: inset 3px 3px 8px rgba(2, 6, 23, 0.7), 2px 2px 6px #C5CBD6;
+  }
+
+  .neu-groove {
+    height: 2px;
+    background: linear-gradient(to bottom, #C8CED9 50%, #FFFFFF 50%);
   }
 }
 

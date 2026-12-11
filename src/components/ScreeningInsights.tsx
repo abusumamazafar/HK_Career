@@ -26,11 +26,12 @@ const EXPECTATIONS = [
 
 export const ScreeningInsights: React.FC = () => {
   return (
-    <section id="candidate-fit" className="border-y border-slate-200 bg-white">
+    <section id="candidate-fit" className="bg-[#E6E9EF]">
+      <div className="neu-groove mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <p className="text-xs font-semibold text-amber-700">Hiring Standards</p>
+            <p className="text-xs font-semibold text-amber-800">Hiring Standards</p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 text-balance sm:text-3xl">
               What we prioritize when reviewing applications.
             </h2>
@@ -44,21 +45,25 @@ export const ScreeningInsights: React.FC = () => {
             {EXPECTATIONS.map((item) => (
               <div
                 key={item.number}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-[#F8F8F6] p-6"
+                className="neu-surface flex flex-col justify-between rounded-3xl p-6"
               >
                 <div>
-                  <p className="font-mono text-xs font-medium text-amber-700">{item.number}</p>
-                  <h3 className="mt-2 font-display text-lg font-semibold text-slate-900">{item.title}</h3>
+                  <span className="neu-inset-sm inline-flex h-8 w-11 items-center justify-center rounded-xl font-mono text-xs font-semibold text-amber-800">
+                    {item.number}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-semibold text-slate-900">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.description}</p>
                 </div>
-                <p className="mt-5 border-t border-slate-200 pt-4 text-xs font-medium text-slate-700">
-                  {item.detail}
-                </p>
+                <div className="mt-5 pt-4">
+                  <div className="neu-groove mb-3" aria-hidden="true" />
+                  <p className="text-xs font-medium text-slate-700">{item.detail}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
+      <div className="neu-groove mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-hidden="true" />
     </section>
   );
 };

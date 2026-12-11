@@ -46,7 +46,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F8F6] text-slate-900">
+    <div className="min-h-screen bg-[#E6E9EF] text-slate-900">
       <Navbar />
       <main>
         <Hero />
