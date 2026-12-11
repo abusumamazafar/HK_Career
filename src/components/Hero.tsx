@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, Building2, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/jobs';
+import heroConsultationImg from '../assets/hero-consultation.jpg';
 
 export const Hero: React.FC = () => {
   const [imgError, setImgError] = useState(false);
@@ -67,7 +68,7 @@ export const Hero: React.FC = () => {
               <div className="neu-inset flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-[#DBF2E6]/70 p-4 sm:p-6">
                 {!imgError ? (
                   <img
-                    src="/assets/aistudio/istockphoto-2161493022-612x612_72c4e4cc.jpg"
+                    src={heroConsultationImg}
                     alt="Client Relations Officer consulting with a client at the HK Construction & Builders office"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}

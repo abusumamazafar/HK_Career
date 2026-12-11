@@ -119,7 +119,7 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
 
     try {
       const dataBase64 = await readFileAsDataUrl(file);
-      const response = await fetch('/api/upload', {
+      const response = await fetch('./api/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -130,12 +130,25 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
         }),
       });
 
-      const result = await response.json();
+      const rawText = await response.text();
+      let result: { url?: string; error?: string } | null = null;
+      try {
+        result = JSON.parse(rawText) as { url?: string; error?: string };
+      } catch {
+        result = null;
+      }
+
       if (!response.ok || !result?.url) {
+        if (response.status === 404 || !result) {
+          throw new Error(
+            'File hosting endpoint is not active on this server. You may submit your details now without attaching a file.'
+          );
+        }
         throw new Error(result?.error || 'Upload failed. Please try another file.');
       }
 
-      const hostedUrl = `${window.location.origin}${result.url}`;
+      const normalizedPath = String(result.url).replace(/^\/+/, '');
+      const hostedUrl = new URL(normalizedPath, window.location.href).href;
       if (isPhoto) {
         if (profilePhoto?.previewUrl) {
           URL.revokeObjectURL(profilePhoto.previewUrl);
@@ -257,11 +270,13 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
     `https://api.whatsapp.com/send?phone=${COMPANY_INFO.whatsappDigits}&text=${encodeURIComponent(message)}`;
 
   const recordApplication = (formatted: string) => {
-    void fetch('/api/applications', {
+    void fetch('./api/applications', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       keepalive: true,
       body: JSON.stringify({
+        roleId: activeRole.id,
+        roleTitle: activeRole.title,
         position: activeRole.title,
         fullName: fullName.trim(),
         phone: phone.trim(),
@@ -270,6 +285,20 @@ export const ApplicationForm: React.FC<ApplicationFormProps> = ({ selectedRole }
         qualification,
         summary: summary.trim(),
         availability,
+        profilePhoto: profilePhoto
+          ? {
+              fileName: profilePhoto.fileName,
+              sizeBytes: profilePhoto.sizeBytes,
+              url: profilePhoto.url,
+            }
+          : null,
+        cvFile: cvFile
+          ? {
+              fileName: cvFile.fileName,
+              sizeBytes: cvFile.sizeBytes,
+              url: cvFile.url,
+            }
+          : null,
         profilePhotoUrl: profilePhoto?.url ?? null,
         cvUrl: cvFile?.url ?? null,
         formattedMessage: formatted,
