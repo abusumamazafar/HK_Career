@@ -1,5 +1,5 @@
 import React from 'react';
-import { COMPANY_INFO } from '../data/jobs';
+import { COMPANY_INFO } from '../config/jobs';
 
 interface FooterProps {
   onOpenAdmin: () => void;

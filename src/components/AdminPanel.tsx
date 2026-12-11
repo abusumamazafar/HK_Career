@@ -19,7 +19,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
-import { COMPANY_INFO, JOB_ROLES } from '../data/jobs';
+import { COMPANY_INFO, JOB_ROLES } from '../config/jobs';
 import { ApplicationStatus, JobApplicationRecord } from '../types/application';
 
 interface AdminPanelProps {

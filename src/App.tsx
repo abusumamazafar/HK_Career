@@ -6,7 +6,7 @@ import { Hero } from './components/Hero';
 import { JobListings } from './components/JobListings';
 import { Navbar } from './components/Navbar';
 import { ScreeningInsights } from './components/ScreeningInsights';
-import { JobRoleId } from './data/jobs';
+import { JobRoleId } from './config/jobs';
 
 function isAdminHash(): boolean {
   if (typeof window === 'undefined') return false;

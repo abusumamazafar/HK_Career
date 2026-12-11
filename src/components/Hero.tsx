@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, Building2, MapPin, Phone } from 'lucide-react';
-import { COMPANY_INFO } from '../data/jobs';
+import { COMPANY_INFO } from '../config/jobs';
 import heroConsultationImg from '../assets/hero-consultation.jpg';
 
 export const Hero: React.FC = () => {

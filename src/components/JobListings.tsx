@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Check, Clock, MapPin } from 'lucide-react';
-import { COMPANY_INFO, JOB_ROLES, JobRoleId } from '../data/jobs';
+import { COMPANY_INFO, JOB_ROLES, JobRoleId } from '../config/jobs';
 
 interface JobListingsProps {
   selectedRole: JobRoleId;

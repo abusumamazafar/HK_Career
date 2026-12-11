@@ -13,7 +13,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { COMPANY_INFO, JOB_ROLES, JobRoleId } from '../data/jobs';
+import { COMPANY_INFO, JOB_ROLES, JobRoleId } from '../config/jobs';
 
 interface ApplicationFormProps {
   selectedRole: JobRoleId;
